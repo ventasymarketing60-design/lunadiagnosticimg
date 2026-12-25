@@ -843,7 +843,7 @@
     function jTick(now) {
       jRaf = null;
       if (!jVisible) return;
-      const dt = Math.min(Math.max(0, now - jLast), 120);
+      const dt = Math.min(Math.max(0, now - jLast), 600);
       jLast = now;
       if (!(jHover || jFocus || prefersReduced())) {
         jProgress += dt / J_DURATION;
@@ -897,6 +897,9 @@
       jVisible = true;
       startJourneyLoop();
     }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) jLast = performance.now();
+    });
     paintJourney();
   }
 
